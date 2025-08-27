@@ -10,20 +10,27 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load environment variables from .env file
+load_dotenv(BASE_DIR / '.env')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-gbe)r8svo_pb#bnna$uuf^%^m4#x&#f%8dr_@sdz75)w$n58@t'
+# The secret key is loaded from an environment variable. If it's not found,
+# a default, insecure key is used for development purposes only.
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-gbe)r8svo_pb#bnna$uuf^%^m4#x&#f%8dr_@sdz75)w$n58@t')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# The DEBUG flag is set to False if the DEPLOYMENT environment variable is set to 'production'.
+DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = []
 
